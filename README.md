@@ -2,8 +2,6 @@
 
 A three-wheel differential-drive robotic car built with an **ESP32** microcontroller, an **L298 motor driver**, two **5V DC motors**, a **360° castor wheel**, and a **step-down buck converter** for regulated power, controlled wirelessly over **Bluetooth Serial** from an Android smartphone.
 
-Developed as a mini project for **8CSAI3112: Internet of Things and Lab** at **CMR University** (School of Science and Computer Studies) by **Nikhil R** (`24DBCAC047`), guided by **Dr. Sheela V**.
-
 ## Hardware Components
 - **ESP32 Microcontroller** (1) — Processes Bluetooth Serial commands and drives GPIO control signals
 - **5V DC Motors** (2) — Drive the two rear/main traction wheels
@@ -37,9 +35,9 @@ Connect to **`ESP32_CAR_RAMCHARAN`** via a Bluetooth Serial controller app and s
 | `R` | Turn Right |
 | `S` (or default) | Stop Car |
 
-## Test Observations (From Report)
+## Test Observations
 - **Control Range:** ~10–15 meters in open indoor space
-- **Response Time:** < 50 ms on directional commands
+- **Response Time:** Less than 50 ms on directional commands
 - **Steering:** Zero-radius pivot via differential wheel drive and 360° castor wheel
 - **Power:** Regulated 5.0V output through the buck converter with common ground
 
