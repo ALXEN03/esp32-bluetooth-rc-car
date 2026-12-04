@@ -2,51 +2,81 @@
 
 BluetoothSerial SerialBT;
 
-// L298N Motor Driver Pins
-const int IN1 = 26;
-const int IN2 = 25;
-const int IN3 = 32;
-const int IN4 = 33;
+// L298 Motor Driver Pins (from project report)
+const int motorLeftFwd  = 26; // IN1
+const int motorLeftRev  = 27; // IN2
+const int motorRightFwd = 14; // IN3
+const int motorRightRev = 12; // IN4
 
-void stopMotors() {
-  digitalWrite(IN1, LOW); digitalWrite(IN2, LOW);
-  digitalWrite(IN3, LOW); digitalWrite(IN4, LOW);
+void forward() {
+  digitalWrite(motorLeftFwd, HIGH);
+  digitalWrite(motorLeftRev, LOW);
+  digitalWrite(motorRightFwd, HIGH);
+  digitalWrite(motorRightRev, LOW);
 }
 
-void moveForward() {
-  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
-  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
-}
-
-void moveBackward() {
-  digitalWrite(IN1, LOW); digitalWrite(IN2, HIGH);
-  digitalWrite(IN3, LOW); digitalWrite(IN4, HIGH);
+void backward() {
+  digitalWrite(motorLeftFwd, LOW);
+  digitalWrite(motorLeftRev, HIGH);
+  digitalWrite(motorRightFwd, LOW);
+  digitalWrite(motorRightRev, HIGH);
 }
 
 void turnLeft() {
-  digitalWrite(IN1, LOW); digitalWrite(IN2, HIGH);
-  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
+  digitalWrite(motorLeftFwd, LOW);
+  digitalWrite(motorLeftRev, HIGH);
+  digitalWrite(motorRightFwd, HIGH);
+  digitalWrite(motorRightRev, LOW);
 }
 
 void turnRight() {
-  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
-  digitalWrite(IN3, LOW); digitalWrite(IN4, HIGH);
+  digitalWrite(motorLeftFwd, HIGH);
+  digitalWrite(motorLeftRev, LOW);
+  digitalWrite(motorRightFwd, LOW);
+  digitalWrite(motorRightRev, HIGH);
+}
+
+void stopCar() {
+  digitalWrite(motorLeftFwd, LOW);
+  digitalWrite(motorLeftRev, LOW);
+  digitalWrite(motorRightFwd, LOW);
+  digitalWrite(motorRightRev, LOW);
 }
 
 void setup() {
-  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
-  stopMotors();
-  SerialBT.begin("ESP32_Robot");
+  pinMode(motorLeftFwd, OUTPUT);
+  pinMode(motorLeftRev, OUTPUT);
+  pinMode(motorRightFwd, OUTPUT);
+  pinMode(motorRightRev, OUTPUT);
+
+  stopCar();
+
+  Serial.begin(115200);
+  SerialBT.begin("ESP32_CAR_RAMCHARAN");
 }
 
 void loop() {
   if (SerialBT.available()) {
-    char command = SerialBT.read();
-    if (command == 'F') moveForward();
-    else if (command == 'B') moveBackward();
-    else if (command == 'L') turnLeft();
-    else if (command == 'R') turnRight();
-    else if (command == 'S') stopMotors();
+    char cmd = SerialBT.read();
+    switch (cmd) {
+      case 'F':
+        forward();
+        break;
+      case 'B':
+        backward();
+        break;
+      case 'L':
+        turnLeft();
+        break;
+      case 'R':
+        turnRight();
+        break;
+      case 'S':
+        stopCar();
+        break;
+      default:
+        stopCar();
+        break;
+    }
   }
 }
