@@ -25,7 +25,7 @@ A three-wheel differential-drive robotic car built with an **ESP32** microcontro
 | `L298 OUT3 & OUT4` | Right 5V DC Motor | Right Motor Drive Lines |
 
 ## Bluetooth Serial Commands
-Connect to **`ESP32_CAR_RAMCHARAN`** via a Bluetooth Serial controller app and send single-character commands:
+Connect to **`ESP32_CAR_Nikhil`** via a Bluetooth Serial controller app and send single-character commands:
 
 | Command | Action |
 | :---: | :--- |
