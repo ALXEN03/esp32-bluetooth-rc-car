@@ -52,7 +52,7 @@ void setup() {
   stopCar();
 
   Serial.begin(115200);
-  SerialBT.begin("ESP32_CAR_RAMCHARAN");
+  SerialBT.begin("ESP32_CAR_Nikhil");
 }
 
 void loop() {
